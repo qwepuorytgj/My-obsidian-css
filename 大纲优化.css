@@ -1,0 +1,221 @@
+/* 智能大纲标题级别标记系统 - 基于层级关系 */
+.workspace-leaf-content[data-type="outline"] .tree-item {
+  counter-reset: heading-level 0;
+}
+
+/* ===== 新增：全局间距压缩（必须放这里）===== */
+/* 一级子容器 */
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent)
+> .tree-item-children {
+  line-height: 1;
+  min-height: 0;
+  padding: 0;
+}
+
+/* 二级节点 */
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent)
+> .tree-item-children
+> .tree-item {
+  line-height: 1;
+  min-height: 0;
+  padding: 0;
+}
+
+/* 标题行本身 */
+.workspace-leaf-content[data-type="outline"] .tree-item-self {
+  line-height: 1;
+  min-height: 0;
+  padding: 0;
+}
+
+
+
+/* 第一级标题：没有父级的根级项目 - 红色 */
+
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) .tree-item-self .tree-item-inner::before {
+  content: "H1 ";
+  color: #ff0000;
+  font-size: 0.7em;
+  font-weight: 700;
+  opacity: 0.7;
+  margin-right: 2px;
+  vertical-align: 1px;
+}
+
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) .tree-item-self .tree-item-inner {
+  color: #ff0000;
+  font-weight: 700;
+  font-size: 1.05em;
+  background: linear-gradient(90deg, rgba(255, 0, 0, 0.08), transparent);
+  padding: 1.5px 4px 1.5px 3px;
+  border-radius: 3px 1.5px 1.5px 3px;
+  border-left: 1.5px solid #ff0000;
+  margin: 0px 0;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  max-width: 100%;
+}
+
+/* 第二级标题：第一级子项 - 橙色 */
+
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) > .tree-item-children > .tree-item .tree-item-self .tree-item-inner::before {
+  content: "H2 ";
+  color: #ffa500;
+  font-size: 0.7em;
+  font-weight: 600;
+  opacity: 0.7;
+  margin-right: 2px;
+  vertical-align: 1px;
+}
+
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) > .tree-item-children > .tree-item .tree-item-self .tree-item-inner {
+  color: #ffa500;
+  font-weight: 600;
+  font-size: 1em;
+  background: linear-gradient(90deg, rgba(255, 165, 0, 0.08), transparent);
+  padding: 1.5px 3px 1.5px 3px;
+  border-radius: 2.5px 1px 1px 2.5px;
+  border-left: 1px solid #ffa500;
+  margin: 0px 0 0px 3px;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  max-width: 100%;
+}
+
+/* 第三级标题：第二级子项 - 绿色 */
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) > .tree-item-children > .tree-item > .tree-item-children > .tree-item .tree-item-self .tree-item-inner::before {
+  content: "H3 ";
+  color: #00C100;
+  font-size: 0.7em;
+  font-weight: 500;
+  opacity: 0.7;
+  margin-right: 2px;
+  vertical-align: 1px;
+}
+
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) > .tree-item-children > .tree-item > .tree-item-children > .tree-item .tree-item-self .tree-item-inner {
+  color: #00C100;
+  font-weight: 500;
+  font-size: 0.95em;
+  background: linear-gradient(90deg, rgba(0, 128, 0, 0.08), transparent);
+  padding: 1px 2.5px 1px 3px;
+  border-radius: 2px 1px 1px 2px;
+  border-left: 1px solid #00C100;
+  margin: 0px 0 0px 6px;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  max-width: 100%;
+}
+
+/* 第四级标题：第三级子项 - 青色 */
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item .tree-item-self .tree-item-inner::before {
+  content: "H4 ";
+  color: #00E3E9;
+  font-size: 0.7em;
+  font-weight: 500;
+  opacity: 0.7;
+  margin-right: 2px;
+  vertical-align: 1px;
+}
+
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item .tree-item-self .tree-item-inner {
+  color: #00E3E9;
+  font-weight: 500;
+  font-size: 0.9em;
+  background: linear-gradient(90deg, rgba(0, 255, 255, 0.08), transparent);
+  padding: 1px 2.5px 1px 3px;
+  border-radius: 2px 1px 1px 2px;
+  border-left: 1px solid #00E3E9;
+  margin: 0px 0 0px 9px;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  max-width: 100%;
+}
+
+/* 第五级标题：第四级子项 - 蓝色 */
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item .tree-item-self .tree-item-inner::before {
+  content: "H5 ";
+  color: #0000ff;
+  font-size: 0.7em;
+  font-weight: 400;
+  opacity: 0.7;
+  margin-right: 2px;
+  vertical-align: 1px;
+}
+
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item .tree-item-self .tree-item-inner {
+  color: #0000ff;
+  font-weight: 400;
+  font-size: 0.85em;
+  background: linear-gradient(90deg, rgba(0, 0, 255, 0.08), transparent);
+  padding: 1px 2.5px 1px 3px;
+  border-radius: 2px 1px 1px 2px;
+  border-left: 1px solid #0000ff;
+  margin: 0px 0 0px 12px;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  max-width: 100%;
+}
+
+/* 第六级标题：第五级子项 - 紫色 */
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item .tree-item-self .tree-item-inner::before {
+  content: "H6 ";
+  color: #800080;
+  font-size: 0.7em;
+  font-weight: 400;
+  opacity: 0.7;
+  margin-right: 2px;
+  vertical-align: 1px;
+}
+
+.workspace-leaf-content[data-type="outline"]
+.tree-item:not(.tree-item--has-parent) > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item > .tree-item-children > .tree-item .tree-item-self .tree-item-inner {
+  color: #800080;
+  font-weight: 400;
+  font-size: 0.8em;
+  background: linear-gradient(90deg, rgba(128, 0, 128, 0.08), transparent);
+  padding: 1px 2.5px 1px 3px;
+  border-radius: 2px 1px 1px 2px;
+  border-left: 1px solid #800080;
+  margin: 0px 0 0px 15px;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  max-width: 100%;
+}
+
+/* 悬停效果增强 */
+.workspace-leaf-content[data-type="outline"] .tree-item-self:hover .tree-item-inner {
+  transform: translateX(1px);
+  transition: all 0.2s ease;
+}
+
+/* 确保标记文本不换行 */
+.workspace-leaf-content[data-type="outline"] .tree-item-inner::before {
+  white-space: nowrap;
+  display: inline-block;
+}

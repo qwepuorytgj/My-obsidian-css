@@ -1,0 +1,110 @@
+/*  tray-mode：托盘模式 */
+/* 其他模式下的修改，将tray改成mobile应该就行(没具体试过) */
+
+/*  🟢🟢🟢隐藏文字提示🟢🟢🟢 */
+.HintViewer {
+  display: none !important;
+}
+
+/* 隐藏正中间正上方的小圆点（工具栏容器） */
+.App-toolbar-container,
+.Island.App-toolbar {
+  box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* 🟢🟢🟢橡皮擦栏的设置🟢🟢🟢 */
+
+/* ❗️不适合手机的全屏模式，如果需要在手机全屏模式下使用，需要改top的值 */
+.excalidraw section .Island {
+  position: relative; 
+}
+.excalidraw section .Island .Stack_horizontal {
+  position: relative;
+  top: -65%;
+  left: -4%; 
+  transform: scale(0.95); 
+  transform-origin: top left; 
+}
+
+/* 橡皮擦与其右边的分割线之间的距离 */
+.excalidraw section .Island .Stack_horizontal > .App-toolbar__divider {
+  margin-left: -5px !important;
+}
+
+/* 🟢🟢🟢橡皮擦栏最右边2个下拉菜单的设置🟢🟢🟢 */
+/* 将2个下拉菜单的按钮放大 */
+.excalidraw section .Island .Stack_horizontal > .dropdown-menu-event-wrapper button svg {
+  transform: scale(1.7) !important;
+  transform-origin: center center !important;
+}
+
+/* 2个下拉菜单都向左移缩小间距 */
+.excalidraw section .Island .Stack_horizontal > .dropdown-menu-event-wrapper button {
+  margin-left: -10px !important;
+}
+
+/* “更多工具”下拉菜单，额外左移多一点 */
+.excalidraw section .Island .Stack_horizontal > .dropdown-menu-event-wrapper ~ .dropdown-menu-event-wrapper button {
+  margin-left: -13px !important;  /* 比第一个少移一点 */
+}
+
+/*  🟢🟢🟢仅针对手机端phone-mode模式下手型栏位置的上下调整🟢🟢🟢 */
+/* 如果是全屏模式，得改为30px */
+.excalidraw--mobile.excalidraw .App-top-bar {
+  margin-top: -12px !important; 
+}
+
+/*  🟢🟢🟢工具面板(带obsidian图标)栏的设置🟢🟢🟢 */
+
+/* 隐藏Library按钮 */
+.excalidraw .tray-misc-tools-container .default-sidebar-trigger {
+  display: none;
+}
+
+/* 隐藏“全屏模式"的按钮 */
+/* 所有端都直接不用“全屏模式”：因为电脑屏幕够大，不需要“全屏模式"，而这些css的设置，在“全屏模式”和“非全屏模式”下显示出来又不一致 */
+.excalidraw [aria-label="进入全屏模式"],.excalidraw [aria-label="退出全屏模式"] {
+  display: none !important;
+}
+
+/*  位置 */
+.excalidraw .tray-misc-tools-container {
+  width: 30px; /* 阴影部分的大小 */
+  position: absolute; 
+  top: 8% !important;
+  transform: rotate(0deg);
+  left: -15px;
+  border-radius: 0px;
+}
+
+/* 图标的大小 */
+.excalidraw .tray-misc-tools-container .default-sidebar-trigger svg,
+.excalidraw .tray-misc-tools-container .ToolIcon__icon svg {
+  width: 25px !important;
+  height: 50px !important;
+}
+
+/*  🟢🟢🟢工具面板+橡皮檫栏icon的美化🟢🟢🟢 */
+.excalidraw .App-toolbar-container .ToolIcon__icon {
+  width: 30px !important;
+  height: 30px !important;
+  border: 0.1px solid rgb(2, 2, 2);
+  border-radius: 20% !important;
+}
+
+/*  🟢🟢🟢工具面板下拉菜单的设置🟢🟢🟢 */
+/* 图标的大小 */
+.Island.App-menu__left.scrollbar svg {
+  width: 25px !important;
+  height: 25px !important;
+}
+
+/* 高度 */
+.Island.App-menu__left.scrollbar {
+  overflow-y: auto;
+  box-sizing: border-box;
+  max-height: 370px !important;
+  position: absolute;
+}

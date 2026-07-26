@@ -1,0 +1,88 @@
+
+/* 标题前用H+数字显示标题的级别 */
+
+.markdown-preview-view h1::before, 
+.is-live-preview .HyperMD-header-1::before {
+  content: 'H1';
+  position: absolute;
+  font-size: 0.7rem;
+  font-family: var(--default-font);
+  width: auto;
+  left: -30px;
+  padding: 0px 0px;
+  opacity: 0.5;
+}
+
+
+
+.markdown-preview-view h2::before, 
+.is-live-preview .HyperMD-header-2::before {
+  content: 'H2';
+  position: absolute;
+  font-size: 0.7rem;
+  font-family: var(--default-font);
+  width: auto;
+  left: -30px;
+  padding: 0px 0px;
+  opacity: 0.5;
+}
+
+
+
+.markdown-preview-view h3::before, 
+.is-live-preview .HyperMD-header-3::before {
+  content: 'H3';
+  position: absolute;
+  font-size: 0.7rem;
+  font-family: var(--default-font);
+  width: auto;
+  left: -30px;
+  padding: 0px 0px;
+  opacity: 0.5;
+}
+
+
+
+.markdown-preview-view h4::before, 
+.is-live-preview .HyperMD-header-4::before {
+  content: 'H4';
+  position: absolute;
+  font-size: 0.7rem;
+  font-family: var(--default-font);
+  width: auto;
+  left: -30px;
+  padding: 0px 0px;
+  opacity: 0.5;
+}
+
+
+
+.markdown-preview-view h5::before, 
+.is-live-preview .HyperMD-header-5::before {
+  content: 'H5';
+  position: absolute;
+  font-size: 0.7rem;
+  font-family: var(--default-font);
+  width: auto;
+  left: -30px;
+  padding: 0px 0px;
+  opacity: 0.5;
+}
+
+
+
+.markdown-preview-view h6::before, 
+.is-live-preview .HyperMD-header-6::before {
+  content: 'H6';
+  position: absolute;
+  font-size: 0.7rem;
+  font-family: var(--default-font);
+  width: auto;
+  left: -30px;
+  padding: 0px 0px;
+  opacity: 0.5;
+}
+
+
+
+

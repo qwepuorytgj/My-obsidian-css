@@ -1,0 +1,86 @@
+/* ==============================================
+   Obsidian 嵌入笔记标题自定义样式
+   功能：将被引用的笔记最高一级的标题移至嵌入块右上角，优化显示效果
+   整合版：代码 + 详细解释注释
+============================================== */
+
+/* 1. 调整嵌入标题基础位置 + 隐藏元数据表 */
+/* 选中已加载的内部嵌入块（排除alt="#的特殊嵌入），调整标题右侧偏移 */
+.internal-embed.is-loaded:not([alt="#"]) .markdown-embed-heading .markdown-preview-section > div:nth-child(2) {
+  right: 12px; /* 标题元素向右偏移12px，为右上角定位做基础 */
+}
+/* 隐藏嵌入笔记的元数据表（如标签、创建时间等），简化视觉 */
+.internal-embed.is-loaded:not([alt="#"]) .obsidian-metatable {
+  display: none; 
+}
+
+/* 2. 核心：无自定义标题+非块引用嵌入块的标题定位 */
+/* 选择器说明：
+   - :not([src*="#^"])：排除块引用（#^是Obsidian块引用标识）
+   - .embed-title:empty：选中嵌入标题为空的块
+   - 整体：对无标题、非块引用的嵌入块，定位其内部最高级标题 */
+.internal-embed.is-loaded:not([alt="#"]):not([src*="#^"]) .embed-title:empty + .markdown-embed-content .markdown-preview-section > div:nth-child(3) {
+  position: absolute; /* 绝对定位，脱离正常文档流 */
+  right: 24px; /* 距离嵌入块右侧24px */
+  top: 8px; /* 距离嵌入块顶部8px */
+  z-index: 99; /* 提高层级，避免被其他元素遮挡 */
+  opacity: 0; /* 默认透明隐藏，hover时显示 */
+  transition: opacity 0.15s ease-in-out; /* 0.15秒平滑过渡，避免显隐突兀 */
+}
+/* 给上述定位的标题设置字体和交互样式 */
+.internal-embed.is-loaded:not([alt="#"]):not([src*="#^"]) .embed-title:empty + .markdown-embed-content .markdown-preview-section > div:nth-child(3) * {
+  font-size: 1rem; /* 字体大小适配基础字号 */
+  cursor: pointer; /* 鼠标悬停显示手型，提示可点击跳转原笔记 */
+  line-height: 1rem; /* 行高与字号一致，紧凑显示 */
+}
+
+/* 3. 嵌入标题容器的样式定制 */
+.internal-embed.is-loaded:not([alt="#"]) .markdown-embed-title {
+  opacity: 0; /* 默认透明隐藏 */
+  position: absolute; /* 绝对定位 */
+  z-index: 99; /* 层级置顶，避免被遮挡 */
+  width: fit-content; /* 宽度自适应标题内容，不占满整行 */
+  right: 28px; /* 右侧偏移28px，精准定位右上角 */
+  left: unset; /* 取消默认左侧定位，确保只靠右 */
+  font-size: 1rem; /* 字体大小 */
+  top: 4px; /* 顶部偏移4px */
+  line-height: 28px; /* 行高28px，让文字垂直居中 */
+  height: 28px; /* 固定高度，保证样式统一 */
+  padding: 0 8px; /* 左右内边距，避免文字贴边 */
+  transition: opacity 0.15s ease-in-out; /* 平滑过渡动画 */
+  cursor: pointer; /* 手型光标，提示可点击 */
+}
+
+/* 4. hover交互：鼠标悬停时显示标题 */
+/* 悬停嵌入块时，显示隐藏的标题元素 */
+.internal-embed.is-loaded:not([alt="#"]):hover .embed-title:empty + .markdown-embed-content .markdown-preview-section > div:nth-child(3) {
+  opacity: 1; /* 完全显示 */
+}
+/* 悬停时，让标题/链接恢复正常颜色和透明度 */
+.internal-embed.is-loaded:not([alt="#"]):hover :is(.markdown-embed-title, .markdown-embed-link, .file-embed-link:hover svg) {
+  opacity: 1;
+  color: var(--text-normal); /* 使用主题默认文字色，适配不同主题 */
+}
+
+/* 5. 调整嵌入块内边距，避免内容与标题重叠 */
+.internal-embed.is-loaded:not([alt="#"]) :is(.markdown-embed, .file-embed) .markdown-preview-view {
+  /* 上下左右内边距 = 主题基础字体大小 × 1.5，适配不同字号设置 */
+  padding: calc(var(--font-text-size, 16px) * 1.5);
+  padding-bottom: calc(var(--font-text-size, 16px) * 1.2); /* 底部内边距稍小，优化视觉 */
+}
+
+/* 6. 兼容性与主题适配（亮色/暗色模式） */
+/* 给嵌入块设置相对定位，确保内部绝对定位的标题以嵌入块为参考（核心！否则定位会错乱） */
+.markdown-preview-view .internal-embed {
+  position: relative;
+}
+/* 标题容器样式：背景、圆角、阴影，提升可读性 */
+.markdown-embed-title {
+  background: var(--background-primary, #ffffff); /* 使用主题主背景色，兜底白色（亮色模式） */
+  border-radius: 4px; /* 圆角，弱化直角生硬感 */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* 轻微阴影，突出标题 */
+}
+/* 暗色模式适配：单独设置背景色，兜底深灰色 */
+.theme-dark .markdown-embed-title {
+  background: var(--background-primary, #1e1e1e);
+}
